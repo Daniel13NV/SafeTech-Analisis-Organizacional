@@ -1,0 +1,72 @@
+/* Estilos personalizados */
+
+/* Contenedor del carrusel en la sección Hero */
+.hero-carousel-container {
+    position: relative;
+    height: 60vh; /* Ajusta esta altura según prefieras */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom-left-radius: 2rem; /* Bordes redondeados inferiores */
+    border-bottom-right-radius: 2rem; /* Bordes redondeados inferiores */
+    overflow: hidden; /* Asegura que las imágenes no se salgan del contenedor redondeado */
+}
+
+/* Contenedor de las imágenes */
+.image-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Oculta partes de las imágenes si son más grandes */
+}
+
+/* Estilo para cada imagen del carrusel */
+.carousel-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cubre todo el espacio, cortando si es necesario */
+    opacity: 0; /* Por defecto, las imágenes están ocultas */
+    transition: opacity 1.5s ease-in-out; /* Transición suave para el cambio de imagen */
+}
+
+/* La imagen activa será visible */
+.carousel-image.active {
+    opacity: 1;
+}
+
+/* Overlay oscuro para asegurar la legibilidad del texto */
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Negro con 50% de opacidad */
+    z-index: 5; /* Asegura que esté sobre las imágenes pero bajo el texto */
+}
+
+/* El texto de la sección hero ya tiene z-index: 10 en el HTML con 'relative z-10' */
+
+
+/* Fondo degradado original (ahora solo para elementos si lo necesitas en otro lugar, 
+   pero la sección hero usa el carrusel de imágenes) */
+.gradient-bg {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+}
+
+/* Sombra y transición para las tarjetas de contenido */
+.card-shadow {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Efecto hover en las tarjetas */
+.card-shadow:hover {
+    transform: translateY(-5px);
+}

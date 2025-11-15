@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Lógica para el desplazamiento suave a las secciones
+    // ------------------------------------------------------------------
+    // Lógica 1: Desplazamiento suave a las secciones (Scroll)
+    // ------------------------------------------------------------------
     const links = document.querySelectorAll('.nav-link, .scroll-btn');
 
     links.forEach(link => {
@@ -14,7 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Lógica para el carrusel de imágenes en la sección Hero
+    // ------------------------------------------------------------------
+    // Lógica 2: Carrusel de imágenes en la sección Hero
+    // ------------------------------------------------------------------
     const carouselImages = document.querySelectorAll('.carousel-image');
     let currentIndex = 0;
 
@@ -36,4 +40,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Cambia la imagen cada 5 segundos (5000 milisegundos)
     setInterval(showNextImage, 5000); 
+
+    // ------------------------------------------------------------------
+    // Lógica 3: Acordeón para FAQs
+    // ------------------------------------------------------------------
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.closest('.accordion-item');
+            const content = item.querySelector('.accordion-content');
+            const icon = item.querySelector('.accordion-icon');
+            
+            // Cierra todos los demás paneles
+            document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.accordion-content').style.display = 'none';
+                    otherItem.querySelector('.accordion-icon').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // Alternar el panel clicado
+            const isItemActive = item.classList.contains('active');
+            
+            if (isItemActive) {
+                // Si ya está activo, ciérralo
+                item.classList.remove('active');
+                content.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Si no está activo, ábrelo
+                item.classList.add('active');
+                content.style.display = 'block';
+                icon.style.transform = 'rotate(45deg)'; 
+            }
+        });
+    });
 });

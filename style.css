@@ -20,7 +20,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    overflow: hidden; /* Oculta partes de las imágenes si son más grandes */
+    overflow: hidden;
 }
 
 /* Estilo para cada imagen del carrusel */
@@ -30,9 +30,9 @@
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Cubre todo el espacio, cortando si es necesario */
-    opacity: 0; /* Por defecto, las imágenes están ocultas */
-    transition: opacity 1.5s ease-in-out; /* Transición suave para el cambio de imagen */
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
 }
 
 /* La imagen activa será visible */
@@ -40,22 +40,19 @@
     opacity: 1;
 }
 
-/* Overlay oscuro para asegurar la legibilidad del texto */
+/* Overlay oscuro AUMENTADO (70% opacidad) para asegurar la legibilidad del texto */
 .image-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5); /* Negro con 50% de opacidad */
-    z-index: 5; /* Asegura que esté sobre las imágenes pero bajo el texto */
+    background: rgba(0, 0, 0, 0.7); /* Opacidad corregida para el contraste */
+    z-index: 5;
 }
 
-/* El texto de la sección hero ya tiene z-index: 10 en el HTML con 'relative z-10' */
 
-
-/* Fondo degradado original (ahora solo para elementos si lo necesitas en otro lugar, 
-   pero la sección hero usa el carrusel de imágenes) */
+/* Fondo degradado original (se mantiene) */
 .gradient-bg {
     background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
 }
@@ -69,4 +66,33 @@
 /* Efecto hover en las tarjetas */
 .card-shadow:hover {
     transform: translateY(-5px);
+}
+
+/* --- Estilos para la Funcionalidad de Acordeón (FAQs) --- */
+.accordion-header {
+    cursor: pointer;
+}
+
+/* Estilo para el ícono de abrir/cerrar */
+.accordion-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Estilo para el encabezado cuando está activo/abierto */
+.accordion-item.active .accordion-header {
+    background-color: #f3f4f6; /* Un gris muy claro */
+    color: #1e40af; /* primary-blue */
+}
+
+/* Animación del ícono cuando está activo (gira el '+') */
+.accordion-item.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+/* Asegura que el contenido se muestre al abrir */
+.accordion-content {
+    /* El display: none/block se maneja en JavaScript */
+    transition: all 0.3s ease-in-out; 
 }
